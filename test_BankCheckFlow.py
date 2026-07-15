@@ -1,0 +1,68 @@
+import time
+
+from playwright.sync_api import expect
+
+#Valid Registration test case
+def test_newuserregistration(playwright):
+    browser = playwright.chromium.launch(headless=False)
+    context = browser.new_context()
+    page=context.new_page()
+    page.goto("https://parabank.parasoft.com/parabank/register.htm")
+    time.sleep(5)
+    page.locator("input[name='customer.firstName']").fill("Riddhi")
+    page.locator("input[name='customer.lastName']").fill("Potdar")
+    page.locator("input[name='customer.address.street']").fill("SB Road")
+    page.locator("input[name='customer.address.city']").fill("Pune")
+    page.locator("input[name='customer.address.state']").fill("Maharashtra")
+    page.locator("input[name='customer.address.zipCode']").fill("400001")
+    page.locator("input[name='customer.phoneNumber']").fill("89977755432")
+    page.locator("input[name='customer.ssn']").fill("123456788")
+    page.locator("input[name='customer.username']").fill("riddhi_test1")
+    page.locator("input[name='customer.password']").fill("Password123")
+    page.locator("input[name='repeatedPassword']").fill("Password123")
+    page.get_by_role("button",name="Register").click()
+    expect(page.get_by_text("Your account was created successfully")).to_be_visible()
+    print("Test Case Success")
+
+#Invalid Registration (Missing Fields) test case
+def test_missingfieldsregistration(playwright):
+    browser = playwright.chromium.launch(headless=False)
+    context = browser.new_context()
+    page=context.new_page()
+    page.goto("https://parabank.parasoft.com/parabank/register.htm")
+    time.sleep(5)
+    page.locator("input[name='customer.firstName']").fill("Riddhi")
+    page.locator("input[name='customer.lastName']").fill("Potdar")
+    page.locator("input[name='customer.address.street']").fill("SB Road")
+    page.locator("input[name='customer.address.state']").fill("Maharashtra")
+    page.locator("input[name='customer.address.zipCode']").fill("400001")
+    page.locator("input[name='customer.phoneNumber']").fill("89977755432")
+    page.locator("input[name='customer.ssn']").fill("123456788")
+    page.locator("input[name='customer.username']").fill("riddhi_test1")
+    page.get_by_role("button",name="Register").click()
+    expect(page.get_by_text("City is required.")).to_be_visible()
+    expect(page.get_by_text("Password is required.")).to_be_visible()
+    expect(page.get_by_text("Password confirmation is required.")).to_be_visible()
+    print("Test Case Success")
+
+#Duplicate Username test case
+def test_duplicateusername(playwright):
+    browser = playwright.chromium.launch(headless=False)
+    context = browser.new_context()
+    page=context.new_page()
+    page.goto("https://parabank.parasoft.com/parabank/register.htm")
+    time.sleep(5)
+    page.locator("input[name='customer.firstName']").fill("Riddhi")
+    page.locator("input[name='customer.lastName']").fill("Potdar")
+    page.locator("input[name='customer.address.street']").fill("SB Road")
+    page.locator("input[name='customer.address.city']").fill("Pune")
+    page.locator("input[name='customer.address.state']").fill("Maharashtra")
+    page.locator("input[name='customer.address.zipCode']").fill("400001")
+    page.locator("input[name='customer.phoneNumber']").fill("89977755432")
+    page.locator("input[name='customer.ssn']").fill("123456788")
+    page.locator("input[name='customer.username']").fill("riddhi_test1")
+    page.locator("input[name='customer.password']").fill("Password123")
+    page.locator("input[name='repeatedPassword']").fill("Password123")
+    page.get_by_role("button",name="Register").click()
+    expect(page.get_by_text("This username already exists")).to_be_visible()
+    print("Test Case Success")
